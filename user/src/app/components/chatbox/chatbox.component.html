@@ -1,0 +1,33 @@
+<!-- Nút mở chat -->
+<button class="chat-toggle-btn" (click)="toggleChat()">💬</button>
+
+<!-- Cửa sổ chat -->
+<div class="chatbox-container" *ngIf="isOpen">
+
+  <div class="chatbox-header">
+    <span>🤖 Chat hỗ trợ</span>
+    <button class="close-btn" (click)="toggleChat()">✕</button>
+  </div>
+
+  <div class="chatbox-messages">
+    <div *ngFor="let msg of messages"
+         [ngClass]="msg.role === 'user' ? 'msg-user' : 'msg-bot'">
+      {{ msg.content }}
+    </div>
+
+    <div class="msg-bot typing" *ngIf="isLoading">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div class="chatbox-input">
+    <input
+      type="text"
+      [(ngModel)]="inputText"
+      (keydown)="onKeyDown($event)"
+      placeholder="Nhập câu hỏi..."
+    />
+    <button (click)="sendMessage()" [disabled]="isLoading">Gửi</button>
+  </div>
+
+</div>
